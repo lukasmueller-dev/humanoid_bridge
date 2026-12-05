@@ -1,7 +1,7 @@
 """Arm a bridge whose robot is a sim: clear a stale latch, body at the measured pose, hands.
 
-Loopback DDS only (guard.py). Any robot: the pose comes from /robot_state. The lab's bridge path
-runs it in the G1 bench container:
+Loopback DDS only (guard.py). G1, T1, Go2 (T1, Go2: --no-hands): the pose comes from /robot_state.
+The lab's bridge path runs it in the G1 bench container:
 
     PYTHONPATH=$BRIDGE_CLONE/robot_stacks/sim/robot_sim:$BRIDGE_CLONE/bridge/robot_bridge \\
         python3 -m robot_sim.arm [--timeout 120] [--no-hands]
