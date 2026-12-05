@@ -331,7 +331,7 @@ namespace t1_parallel_ankle
         double margin{0.0};
         double min_eig{0.0};    // of the symmetric part of Kp_m
         bool ok{false};         // false: the torque law is used instead (fallback)
-        bool estimated{false};  // q_s was found; false: no state estimate at all, the mapping fails
+        bool estimated{false};  // q_s was found; only the tests read it
     };
 
     inline ImpedanceLaw impedanceLaw(Side side, const Vec2 &q_m, const Vec2 &dq_m, const Vec2 &q_s_warm,
@@ -402,7 +402,7 @@ namespace t1_parallel_ankle
     struct ImpedanceMotorCommand
     {
         Vec2 q{0.0, 0.0}, kp{0.0, 0.0}, kd{0.0, 0.0}, tau{0.0, 0.0};
-        Vec2 tau_applied{0.0, 0.0};  // driver torque with the clipped tau, for logging
+        Vec2 tau_applied{0.0, 0.0};  // driver torque with the clipped tau; only the tests read it
     };
 
     inline ImpedanceMotorCommand impedanceMotorCommand(const ImpedanceLaw &law, const Vec2 &q_m, const Vec2 &dq_m,

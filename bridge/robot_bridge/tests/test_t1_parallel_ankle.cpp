@@ -211,7 +211,7 @@ int main()
             expectNear("impedance fallback matches the sign of min eig(Kp_m)", guarded.ok == usable, 1.0, 0.0);
             fallbacks += guarded.ok ? 0 : 1;
         }
-        // Hessians: central difference of J against a coarse forward difference with a different step
+        // Hessians: the central difference of J agrees at steps 1e-6 and 1e-5
         for (const auto &r : kReference)
         {
             const auto side = static_cast<pa::Side>(r.side);
