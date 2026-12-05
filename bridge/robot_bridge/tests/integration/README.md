@@ -95,11 +95,11 @@ fake_g1 records `/lowcmd` at all.
 | `fake_go2.py`, `run_fake_go2_test.sh`, `drive_go2.py` | `Go2_bridge` against a fake Go2: `/robot_state`, arming from lying, the frame on the wire (header, level flag, stopped slots, CRC), Ready's stand-up ramp, the remote e-stop |
 | `drive_shutdown.py` | runs last in the e-stop run: arms, SIGINTs the bridge's process group, checks damp frames for 1 s, then silence |
 | `run_fake_estop_test.sh` | orchestrates the e-stop run; then SIGINT to a second bridge in its `/lowcmd` wait: exit 0 within 5 s |
-| `run_fake_wire_test.sh` | orchestrates the three, cleans up |
+| `run_fake_wire_test.sh` | orchestrates `fake_g1.py`, `drive_gear_wbc.py` and `check_lowcmd.py`, cleans up |
 | `drive_gates.py` | gates 1, 2 and 4 of a fresh bridge against `fake_g1.py --start-q` |
 | `run_fake_gates_test.sh` | orchestrates the gate run, then `drive_no_estop_block.py` on a second bridge |
-| `loopback_dds.sh` | sourced by every `run_*.sh`: discovery on loopback only |
-| `harness.sh` | sourced by every `run_fake_*_test.sh`: paths, bridge start, cleanup, failure output |
+| `loopback_dds.sh` | sourced by every `run_*.sh` here, robot_sim's runners and `robot-bringup.sh --sim`: discovery on loopback only |
+| `harness.sh` | sourced by every `run_fake_*_test.sh` and `run_sources_test.sh`: paths, bridge start, cleanup, failure output |
 | `harness.py` | imported by every `drive_*.py` driver but `drive_gear_wbc.py`: `Checks` (PASS/FAIL line, `spin`, `wait`, `finish`), `ros_node`; `robot_sim/tests/integration/sim_harness.py` is the sim copy |
 | `fake_dex3.py` | publishes `/dex3/*/state` at 100 Hz, records `/dex3/*/cmd`; `--stale-after`, `--hot-after`, both timed from the first left command; `--silent <side>` never publishes that hand |
 | `drive_hand_cmd.py` | `start_hand_control` refused with another `/lowcmd` publisher and on a tilt, then accepted, then both hands through the hand adapter, then an over-limit and a NaN command, then (`--check-estop`) `/estop_damp` mid-stream with both hands live, then a `/lowcmd` probe; `--phases` writes the NaN phase's times |
