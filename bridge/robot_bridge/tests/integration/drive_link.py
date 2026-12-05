@@ -57,7 +57,7 @@ class Driver(Checks):
         self.check(name, self.wait(lambda: self.link == wanted, timeout), f"link '{self.link}'")
 
     def gap(self, prefix, low, high, timeout=5.0):
-        """Waits for a /robot_link starting with prefix; True if its gap is in [low, high]."""
+        """Waits for a /robot_link starting with prefix; returns (gap in [low, high], detail)."""
         self.wait(lambda: (self.link or "").startswith(prefix), timeout)
         parts = (self.link or "").split()
         ok = len(parts) >= 2 and parts[0] == prefix and low <= float(parts[1]) <= high

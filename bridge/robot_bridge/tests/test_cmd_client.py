@@ -2,7 +2,7 @@
 
 import pytest
 
-# Not importorskip: with the repo root on sys.path the source bridge_interface/
+# Not importorskip: with bridge/ on sys.path the source bridge_interface/
 # directory shadows the built package as a namespace package, so the module
 # imports and the symbols are missing.
 try:
