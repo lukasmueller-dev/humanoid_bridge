@@ -148,7 +148,7 @@ class RobotClient:
                 "\n- Ready position: LB"
                 "\n- Zero position: RB"
                 "\n- Stop control: BACK"
-                "\n- Emergency stop: LT + BACK"
+                "\n- Stop this client's commands: LT + BACK (not an e-stop)"
             )
 
         elif self.robot_type == "G1":
@@ -590,7 +590,7 @@ class RobotClient:
             self.stop_control()
             self.control_start_time = None
             return
-        elif joy_msg.lt and joy_msg.back and self.key_count == 2:  # emergency stop: LT + BACK
+        elif joy_msg.lt and joy_msg.back and self.key_count == 2:  # LT + BACK: client stop only
             self.control_start_time = None
         else:
             # Set key only for unknown key combinations
@@ -723,9 +723,9 @@ class RobotClient:
         """
         Publish one /hand_cmd/<side>. `q` is 7 long, in DDS order.
 
-        Dropped by the bridge until start_hand_control succeeds. The two hands
-        are independent topics, so driving one leaves the other's watchdog to
-        expire.
+        Dropped by the bridge until start_hand_control or Ready starts the hand.
+        The two hands are independent topics, so driving one leaves the other's
+        watchdog to expire.
         """
         if side not in HAND_SIDES:
             raise ValueError(f"side must be one of {HAND_SIDES}, got {side!r}")
@@ -772,8 +772,8 @@ class RobotClient:
 
     def goto_default_position(self):
         """
-        Send robot to default position by calling the ready_position_control service.
-        On a G1, Dex3 hands open too.
+        Ramp every joint to the bridge config's ready_q, not set_default_cmd's pose
+        (ready_position_control). On a G1, Dex3 hands open too.
         """
         if self.robot_type == "X2" and not self.ready_position_client.service_is_ready():
             raise RuntimeError("ready_position_client service is unavailable.")

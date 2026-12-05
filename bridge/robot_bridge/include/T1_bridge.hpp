@@ -40,8 +40,8 @@ private:
     bool switchMode_(booster::RobotMode mode);
     void loadParallelAnkleParameters_();
 
-    // Parallel ankle mapping (t1_parallel_ankle.hpp): when enabled, the bridge sends CMD_TYPE_PARALLEL and turns the
-    // serial ankle commands (pitch, roll) into crank-motor commands itself instead of the Booster firmware.
+    // Parallel ankle mapping (t1_parallel_ankle.hpp): when enabled, tracking frames go as CMD_TYPE_PARALLEL and the bridge
+    // maps the serial ankle commands (pitch, roll) to the cranks; stop frames stay CMD_TYPE_SERIAL (firmware maps them).
     struct AnkleMapping
     {
         t1_parallel_ankle::Vec2 q_m{0.0, 0.0}, dq_m{0.0, 0.0};  // crank state, XML convention

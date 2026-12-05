@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Sourced by every run_fake_*_test.sh once HERE is set: loopback DDS, paths, process and failure helpers.
+# Sourced by run_fake_*_test.sh and run_sources_test.sh once HERE is set: loopback DDS, paths, process and failure helpers.
 # shellcheck disable=SC1091
 source "$HERE/loopback_dds.sh"
 # The package root, not the repo root: this keeps working if the repo is rearranged around it.

@@ -141,8 +141,8 @@ TEST(Onset, RemoteHoldToDampEscalatesButNotBack)
 {
     Cause last = Cause::None;
     remoteOnset(Cause::RemoteHold, last);
-    EXPECT_EQ(remoteOnset(Cause::RemoteDamp, last), Cause::RemoteDamp);   // L1 added
-    EXPECT_EQ(remoteOnset(Cause::RemoteHold, last), Cause::None);         // L1 released first
+    EXPECT_EQ(remoteOnset(Cause::RemoteDamp, last), Cause::RemoteDamp);   // R2 added
+    EXPECT_EQ(remoteOnset(Cause::RemoteHold, last), Cause::None);         // R2 released first
 }
 
 TEST(Onset, OperatorHoldSurvivesALastingFault)
