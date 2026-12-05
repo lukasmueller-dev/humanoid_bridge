@@ -119,7 +119,7 @@ bridge, wait for it, arm.
 tools/g1-bringup.sh --dry-run                        # print the plan, run nothing
 tools/g1-bringup.sh --iface enp4s0                   # release + bridge, no arming
 tools/g1-bringup.sh --arm-from-measured --robot-is-clear
-tools/g1-bringup.sh --stop                           # every robot bridge; SIGKILL if SIGINT hangs
+tools/g1-bringup.sh --stop                           # G1, T1 and Go2 bridges; SIGKILL if SIGINT hangs
 tools/robot-bringup.sh --robot t1                    # the T1: T1_bridge, no release; custom mode on arming
 tools/robot-bringup.sh --robot go2                   # the Go2: StandDown + release, Go2_bridge; Ready stands it up
 tools/robot-bringup.sh --robot t1 --override trip.yaml  # a second params file: dq_trip, kp, kd per joint (docs/estop.md, Overrides)
@@ -154,7 +154,7 @@ exist until these waits end.
 ```bash
 source scripts/setup_unitree.sh
 EX=bridge/robot_bridge/examples/g1
-pip install -r $EX/requirements.txt      # first time
+pip install -r $EX/requirements.txt torch   # first time
 python $EX/example.py
 ```
 
@@ -245,7 +245,7 @@ tests that need `bridge_interface` skip. `tools/test.sh` prints what it ran.
 - **Moving a package leaves colcon's cache pointing at the old path.**
   `tools/build.sh --clean <pkg>`.
 - **`start_control` with an empty `default_position` arms to `ready_q_`**, legs
-  included. Any length other than 29 is refused, and nothing moves. So are
+  included. A length other than the joint count (G1: 29) is refused, and nothing moves. So are
   non-empty `default_kp`/`default_kd`: arming uses the config gains.
 - **G1, T1, Go2: no arming without the remote.** `estop.require_remote` refuses every
   arming service until the remote is seen (G1, Go2: its header arrives; T1: any gamepad
