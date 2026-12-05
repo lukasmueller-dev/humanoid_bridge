@@ -301,7 +301,7 @@ $C/g1-commander.sh --workspace <ws> --adapter humanoid_locoman_vla   # own tmux 
 | 1 | read the commander start output | `bridge interface` ok, `G1 limits vs URDF` ok |
 | 1b | open the Jog tab | 29 motors: the table came from `/robot_bridge` |
 | 2 | remote off, click Arm | refused "remote not connected"; pill `no remote` |
-| 2b | after a robot restart, before the release: Arm | refused "other /lowcmd publisher" |
+| 2b | after a robot restart under a running bridge, before the release: Arm | refused "robot restarted: restart the bridge to release /lowcmd" |
 | 3 | remote on, Arm at measured pose | pill `remote`; armed, nothing moves |
 | 4 | `ros2 service call /start_control bridge_interface/srv/SetDefaultPosition "{default_position: [0.0, 0.0]}"` | `success: false`, nothing moves |
 | 5 | armed, no jog: `$B/g1-step-test.py --joint R_ELBOW --delta 0.5` | elbow ramps, no snap; both lines PASS (target max <= 1.25 × the joint's `q_rate_limit`, 3.75 rad/s for the elbow) |
