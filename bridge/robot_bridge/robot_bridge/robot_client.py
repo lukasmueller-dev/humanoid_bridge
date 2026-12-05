@@ -590,7 +590,7 @@ class RobotClient:
             self.stop_control()
             self.control_start_time = None
             return
-        elif joy_msg.lt and joy_msg.back and self.key_count == 2:  # LT + BACK: stop this client's commands only
+        elif joy_msg.lt and joy_msg.back and self.key_count == 2:  # LT + BACK: client stop only
             self.control_start_time = None
         else:
             # Set key only for unknown key combinations

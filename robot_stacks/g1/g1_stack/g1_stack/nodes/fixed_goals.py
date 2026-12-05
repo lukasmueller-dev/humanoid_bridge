@@ -14,9 +14,9 @@ same sim.
 
 Rehearsal (bridge + GEAR + MuJoCo already up and armed; `tools/g1-bringup.sh`):
 
-    python -m g1_stack.nodes.fixed_goals --walk 0.3 0 0 --duration 20   # walk forward at 0.3 m/s for 20 s
+    python -m g1_stack.nodes.fixed_goals --walk 0.3 0 0 --duration 20   # 0.3 m/s forward, 20 s
     python -m g1_stack.nodes.fixed_goals --walk 0 0 0.4                 # turn in place
-    python -m g1_stack.nodes.fixed_goals --pose left_elbow_joint=1.0    # hold one arm joint, stand still
+    python -m g1_stack.nodes.fixed_goals --pose left_elbow_joint=1.0    # hold one arm joint
 
 `navigate_cmd` is vx, vy, vyaw (m/s, m/s, rad/s); `--pose` takes
 `joint=radians` pairs by name (`python -m g1_stack.nodes.joint_probe --list` prints them). The walk
