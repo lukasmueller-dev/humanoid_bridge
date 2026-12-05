@@ -577,8 +577,7 @@ bool sairol_bridge::G1Bridge::checkHandCommand_(int side, bridge_interface::msg:
             return false;
         }
 
-        // Unlike the body path, clamp q outright. A finger has a hard URDF range
-        // and no torque-implied bound to fall back on.
+        // Clamp q outright. A finger has a hard URDF range and no torque window.
         auto &cmd = message->motor_cmd[i];
         if (cmd.q < joint_info.q_min || cmd.q > joint_info.q_max)
         {
