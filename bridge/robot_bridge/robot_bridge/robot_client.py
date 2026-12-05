@@ -148,7 +148,7 @@ class RobotClient:
                 "\n- Ready position: LB"
                 "\n- Zero position: RB"
                 "\n- Stop control: BACK"
-                "\n- Emergency stop: LT + BACK"
+                "\n- Stop this client's commands: LT + BACK (not an e-stop)"
             )
 
         elif self.robot_type == "G1":
@@ -590,7 +590,7 @@ class RobotClient:
             self.stop_control()
             self.control_start_time = None
             return
-        elif joy_msg.lt and joy_msg.back and self.key_count == 2:  # emergency stop: LT + BACK
+        elif joy_msg.lt and joy_msg.back and self.key_count == 2:  # LT + BACK: stop this client's commands only
             self.control_start_time = None
         else:
             # Set key only for unknown key combinations
