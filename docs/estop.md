@@ -66,7 +66,7 @@ Closes roadmap `feat/g1-finish-control-release`.
 
 ## Stop frames
 
-Built by a new `publishStopCommand_()`. It does not reuse `trackingFrame_`: the q clamp there divides by `kp`.
+Built by `publishStopCommand_()` from `estop::stopFrame`, not `trackingFrame_`: no interpolation, speed limit or low-level controller.
 
 | Field | `damp` | `hold` |
 |---|---|---|

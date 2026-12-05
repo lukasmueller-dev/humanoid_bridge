@@ -308,7 +308,7 @@ bool sairol_bridge::G1Bridge::initControl_(bridge_interface::msg::RobotCmd defau
     return true;
 }
 
-// mutex_ held (update_). Bypasses trackingFrame_: its q clamp divides by kp.
+// mutex_ held (update_). estop::stopFrame, not trackingFrame_: no interpolation, speed limit or controller.
 void sairol_bridge::G1Bridge::publishStopCommand_()
 {
     unitree_hg::msg::LowCmd unitree_cmd;

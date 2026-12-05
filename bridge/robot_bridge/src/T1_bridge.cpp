@@ -206,7 +206,7 @@ void sairol_bridge::T1Bridge::publishLowCommand_()
     lowCommandPublisher_->publish(booster_cmd);
 }
 
-// mutex_ held (update_). Bypasses trackingFrame_: its q clamp divides by kp.
+// mutex_ held (update_). estop::stopFrame, not trackingFrame_: no interpolation, speed limit or controller.
 void sairol_bridge::T1Bridge::publishStopCommand_()
 {
     booster_interface::msg::LowCmd booster_cmd;
