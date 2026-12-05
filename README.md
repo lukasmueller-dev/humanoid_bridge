@@ -274,8 +274,8 @@ tests that need `bridge_interface` skip. `tools/test.sh` prints what it ran.
   unconditionally**, so both build even with T1 and X2 off.
 - **X2: never run on a robot in this fork.** Every stop damps and latches in
   `X2Bridge`; motion again needs a bridge restart, not `/estop_reset`.
-- **Hand control needs its own `/start_hand_control`.** `/start_control` does
-  not enable it, and it refuses any hand whose state topic is silent.
+- **Hand control needs `/start_hand_control` or Ready.** `/start_control` does
+  not enable it. A hand whose state topic is silent does not start.
 - **`create domain error` from a DDS client**: `unitree_sdk2py` hardcodes
   `/tmp/cdds.LOG`, owned by whoever ran first. `CYCLONEDDS_URI` cannot override
   it; the inline config wins.

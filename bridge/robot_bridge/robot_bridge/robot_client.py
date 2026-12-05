@@ -723,9 +723,9 @@ class RobotClient:
         """
         Publish one /hand_cmd/<side>. `q` is 7 long, in DDS order.
 
-        Dropped by the bridge until start_hand_control succeeds. The two hands
-        are independent topics, so driving one leaves the other's watchdog to
-        expire.
+        Dropped by the bridge until start_hand_control or Ready starts the hand.
+        The two hands are independent topics, so driving one leaves the other's
+        watchdog to expire.
         """
         if side not in HAND_SIDES:
             raise ValueError(f"side must be one of {HAND_SIDES}, got {side!r}")

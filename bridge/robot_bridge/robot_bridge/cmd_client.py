@@ -203,7 +203,7 @@ class RobotCmdClient:
         hold_position=False,
         controller="",
     ):
-        """Publish one /robot_cmd. Dropped by the bridge until start_control succeeds.
+        """Publish one /robot_cmd. Dropped by the bridge until armed: start_control, Ready or Zero.
 
         controller: the bridge's low-level controller by name, "" for motor_pd. The first accepted
         /robot_cmd after start_control fixes it until a stop; another name is dropped until then.
@@ -233,7 +233,7 @@ class RobotCmdClient:
         return self._call(self.start_control_client, request, timeout_sec)
 
     def stop_control(self, timeout_sec=5.0):
-        """G1, T1, Go2: hold the pose, drop /robot_cmd until start_control. Blocks on the bridge."""
+        """G1, T1, Go2: hold the pose, drop /robot_cmd until armed again. Blocks on the bridge."""
         return self._call(self.stop_control_client, Trigger.Request(), timeout_sec)
 
     def ready_position_control(self, timeout_sec=5.0):
@@ -284,7 +284,7 @@ class RobotCmdClient:
         duration=None,
         hold_position=False,
     ):
-        """Publish one /hand_cmd/<side>. Dropped until start_hand_control succeeds.
+        """Publish one /hand_cmd/<side>. Dropped until start_hand_control or Ready starts the hand.
 
         `q` is 7 long, in DDS order. The two hands are independent topics, so a
         caller driving one hand must keep the other's watchdog fed or let it
