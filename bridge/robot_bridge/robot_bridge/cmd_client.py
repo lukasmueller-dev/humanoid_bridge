@@ -206,7 +206,7 @@ class RobotCmdClient:
         """Publish one /robot_cmd. Dropped by the bridge until armed: start_control, Ready or Zero.
 
         controller: the bridge's low-level controller by name, "" for motor_pd. The first accepted
-        /robot_cmd after start_control fixes it until a stop; another name is dropped until then.
+        /robot_cmd after arming fixes it until a stop; another name is dropped until then.
         """
         cmd = pack_robot_cmd(
             q=self._resolve(q_target_pos, self._default_pos, "q_target_pos"),
