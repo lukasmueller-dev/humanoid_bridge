@@ -204,7 +204,7 @@ ros2 topic echo /active_gains                                # bridge_interface/
 ros2 topic echo /hand_state/left                             # G1 Dex3: bridge_interface/HandState
 ```
 
-`/active_gains` shows the target's kp and kd, not the wire's. The wire reads kp 0 on T1 ankles, and kp = kd = 0 on a `bridge_pd` stream: the bridge computes that part and sends it as `tau`. A custom controller's own gains do not show.
+`/active_gains` shows the target's kp and kd, not the wire's. The wire reads kp 0 on T1 ankles (not with `parallel_ankle_law: impedance`: the cranks get their own kp), and kp = kd = 0 on a `bridge_pd` stream: the bridge computes that part and sends it as `tau`. A custom controller's own gains do not show.
 
 ### G1 Dex3 hands
 
