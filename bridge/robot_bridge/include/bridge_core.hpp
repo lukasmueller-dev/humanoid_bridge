@@ -114,7 +114,7 @@ namespace sairol_bridge
         virtual bool checkStateFreshness_();
         virtual void finishControl_() = 0;
 
-        // E-stop (docs/estop.md). Every stop goes through enterStop_, from any thread.
+        // E-stop (docs/estop.md): enterStop_, from any thread. H1/H1_2 IMU and remote stops and X2 /stop_control skip it.
         bool loadEstopParameters_();
         void enterStop_(estop::Cause cause);
         // The only way the arming services start control: refused while latched, on a
@@ -248,7 +248,7 @@ namespace sairol_bridge
         std::atomic<double> lastRemoteHeader_{-1e9};   // steadyClock_ seconds; set by the robot's state handler
         bool remoteOnEventsOnly_{false};   // the remote sends on events, not on a clock (T1); set in the constructor
         estop::Cause lastFault_{estop::Cause::None};   // control thread only
-        bool invalidFrame_{false};   // control thread only: publishLowCommand_ sent nothing, a field not finite
+        bool invalidFrame_{false};   // control thread only: publishLowCommand_ sent nothing (field not finite, or the T1 ankle map failed)
 
 
         virtual void stopControlServiceCB_(const std::shared_ptr<std_srvs::srv::Trigger::Request> request,
