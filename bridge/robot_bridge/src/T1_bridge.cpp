@@ -391,8 +391,8 @@ int sairol_bridge::T1Bridge::crankSlot_(int side, int crank) const
 bool sairol_bridge::T1Bridge::mapAnklesToCranks_(booster_interface::msg::LowCmd &cmd,
                                                  std::array<AnkleMapping, 2> &mapping)
 {
-    // On entry the four ankle entries of cmd hold the serial command (pitch / roll q, dq, kp, kd, tau); on success
-    // they hold the crank commands: hold the measured angle with kp = 0, damping kd, torque tau (motor convention).
+    // On entry the four ankle entries of cmd hold the serial command (pitch / roll q, dq, kp, kd, tau); on success the
+    // crank commands (motor convention): torque law q measured, kp 0, kd, tau; impedance law q_m*, kp, kd, tau.
     namespace pa = t1_parallel_ankle;
     bool all_ok = true;
     for (int side = 0; side < 2; ++side)
