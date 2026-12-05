@@ -20,7 +20,7 @@ robot_bridge:
 
     # Parallel ankle mapping (bridge/robot_bridge/include/t1_parallel_ankle.hpp, port of loco-mujoco-t1 parallel_act).
     # false: CMD_TYPE_SERIAL, the Booster firmware maps the ankle pitch/roll commands to the crank motors.
-    # true:  CMD_TYPE_PARALLEL, the bridge does it: q_s = f^-1(crank angles), and the serial PD
+    # true:  CMD_TYPE_PARALLEL (stop frames stay SERIAL), the bridge does it: q_s = f^-1(crank angles), and the serial PD
     #        tau_s = kp (q - q_s) + kd (dq - dq_s) + tau is sent to the cranks as tau_m = J^-T tau_s
     #        (diagonal crank damping in the motor kd, the rest as torque).
     # Verify the crank order/sign on the robot first: scripts/real/t1_check_parallel_ankle_mapping.py
