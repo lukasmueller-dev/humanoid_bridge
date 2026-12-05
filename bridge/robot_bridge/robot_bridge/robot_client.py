@@ -772,8 +772,8 @@ class RobotClient:
 
     def goto_default_position(self):
         """
-        Send robot to default position by calling the ready_position_control service.
-        On a G1, Dex3 hands open too.
+        Ramp every joint to the bridge config's ready_q, not set_default_cmd's pose
+        (ready_position_control). On a G1, Dex3 hands open too.
         """
         if self.robot_type == "X2" and not self.ready_position_client.service_is_ready():
             raise RuntimeError("ready_position_client service is unavailable.")
