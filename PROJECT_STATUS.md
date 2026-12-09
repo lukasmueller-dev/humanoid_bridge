@@ -79,10 +79,7 @@ _One line each, dated, with a pointer (commit or PR)._
 - 2026-11-17: `g1_link_watch` on the G1's Jetson holds the robot when the bridge's `/lowcmd` stops for 0.1 s after kp > 0 frames; its `rt/lowcmd` writer exists only while it sends; sim-tested, the gantry test is open — `docs/estop.md` § Jetson link watcher, PR from `link-watcher`
 - 2026-11-17: G1 remote teleop lives in `g1_stack`, beside AMO: `nodes.teleop_remote`, its right-arm IK `ik.arm`, `nodes.record_lowstate`, with no psi0 or locoman import; the commander's Teleop tab starts them — feature shared-teleop, PR from `shared-teleop`
 - 2026-11-19: T1 parallel ankle has two laws, `parallel_ankle_law: torque` (default, `T1_config.yaml`) and `impedance` (`T1_config_impedance.yaml`, Lutz et al. impedance transfer: crank q_m*, kp/kd = diag(Kp_m, Kd_m), off-diagonal terms as torque, refreshed at `parallel_ankle_update_hz` 100, torque-law fallback when min eig(Kp_m) <= 1e-3); port of loco-mujoco-t1 `parallel_act/impedance_transfer.py`, unit-tested against it in `tests/test_t1_parallel_ankle.cpp`; closed loop on the robot or the sim is untested
-
-## Roadmap
-
-Planned work lives in `PROJECT_ROADMAP.md`; this file keeps only the pointer.
+- 2026-12-09: no roadmap file; the vibe queue is the only backlog.
 
 ## Open questions
 

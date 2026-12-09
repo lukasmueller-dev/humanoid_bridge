@@ -1,7 +1,6 @@
 # G1 e-stop
 
 Status: implemented on `main`; unit, fake and gantry tests pass (gantry 2026-10-19; G6-IMU not run).
-Closes roadmap `feat/g1-finish-control-release`.
 
 ## Before this change
 
@@ -60,9 +59,9 @@ Closes roadmap `feat/g1-finish-control-release`.
 - `RESTARTED` while `ARMED`, `STOPPED` or latched: latches `damp robot_restart` (silent by then: the gap went past 1.2 s).
 - `RESTARTED` while `DISARMED`: nothing latches.
 - After `RESTARTED` every arming service, Ready/Zero and `/estop_reset` are refused: `robot restarted: restart the bridge to release /lowcmd`. `robot-bringup.sh` releases the motion service at start.
-- The bridge never releases `/lowcmd` itself (roadmap: motion-service takeover).
+- The bridge never releases `/lowcmd` itself.
 - A tick drop without a 0.2 s gap is ignored: a stray sample must not latch a running robot.
-- Not checked on the G1: that its tick restarts at boot (roadmap).
+- Not checked on the G1: that its tick restarts at boot.
 
 ## Stop frames
 
@@ -137,7 +136,7 @@ Sources: Unitree G1 developer docs (remote control page) and third-party guides;
 
 ## Jetson link watcher
 
-`robot_stacks/g1/g1_link_watch` runs on the G1's Jetson as the systemd service `g1-link-watch`. It holds the robot when the bridge's `/lowcmd` stops while armed, and sends nothing otherwise. Python 3.8, `unitree_sdk2py` (raw DDS), no ROS. The gantry test is open (roadmap "Jetson link watcher").
+`robot_stacks/g1/g1_link_watch` runs on the G1's Jetson as the systemd service `g1-link-watch`. It holds the robot when the bridge's `/lowcmd` stops while armed, and sends nothing otherwise. Python 3.8, `unitree_sdk2py` (raw DDS), no ROS. The gantry test is open.
 
 | Mode | Sends on `rt/lowcmd`, 500 Hz | Left by |
 |---|---|---|
