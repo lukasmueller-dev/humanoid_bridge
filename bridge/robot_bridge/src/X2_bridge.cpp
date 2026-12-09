@@ -467,7 +467,7 @@ void sairol_bridge::X2Bridge::imuStateHandler_(sensor_msgs::msg::Imu::SharedPtr 
 
 void sairol_bridge::X2Bridge::publishLowCommand_()
 {
-    // Core can call this once after finishControl_ in the same cycle.
+    // No tracking frame while damping is latched.
     if (dampingActive_)
     {
         publishDamping_();

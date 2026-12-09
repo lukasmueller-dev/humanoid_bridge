@@ -12,11 +12,11 @@ this probe's publisher.
 
 Lab machine, over the wire, from a venv that has `unitree_sdk2py` (SIMPLE's):
 
-    dex3_probe --iface enp4s0
+    python -m g1_stack.nodes.dex3_probe --iface enp4s0
 
 Jetson, where the SDK is system-wide and the interface auto-detects:
 
-    dex3_probe
+    python3 -m g1_stack.nodes.dex3_probe
 
 The `moved` column answers the open "Dex3 left/right read order" question in
 `PROJECT_STATUS.md`:

@@ -308,7 +308,7 @@ bool sairol_bridge::G1Bridge::initControl_(bridge_interface::msg::RobotCmd defau
     return true;
 }
 
-// mutex_ held (update_). Bypasses trackingFrame_: its q clamp divides by kp.
+// mutex_ held (update_). estop::stopFrame, not trackingFrame_: no interpolation, speed limit or controller.
 void sairol_bridge::G1Bridge::publishStopCommand_()
 {
     unitree_hg::msg::LowCmd unitree_cmd;
@@ -577,8 +577,7 @@ bool sairol_bridge::G1Bridge::checkHandCommand_(int side, bridge_interface::msg:
             return false;
         }
 
-        // Unlike the body path, clamp q outright. A finger has a hard URDF range
-        // and no torque-implied bound to fall back on.
+        // Clamp q outright. A finger has a hard URDF range and no torque window.
         auto &cmd = message->motor_cmd[i];
         if (cmd.q < joint_info.q_min || cmd.q > joint_info.q_max)
         {

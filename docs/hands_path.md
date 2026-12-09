@@ -89,8 +89,8 @@ Body modes per cause: `estop.mode` in `G1_config.yaml` (`docs/estop.md`). A hand
 release is `kp = kd = 0`, unlike the body's `hold` on a command timeout: a hand
 here holds nothing critical, and limp cannot cook a stalled finger.
 
-A released hand keeps getting explicit limp frames. `stop_hand_control` instead
-goes silent and lets the mode's timeout bit release the fingers.
+A released hand gets explicit limp frames until its state is gone for 1.2 s.
+`stop_hand_control` instead goes silent and lets the mode's timeout bit release the fingers.
 
 ## Mode bits
 

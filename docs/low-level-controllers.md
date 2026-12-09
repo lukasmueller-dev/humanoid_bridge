@@ -84,4 +84,4 @@ tools/test.sh --controllers             # the bridge's stage: bridge_pd and exam
 - `Controller '<name>' inside a '<other>' stream: /robot_cmd dropped`: `/stop_control`, `/start_control`, then the new name.
 - A client built before `RobotCmd.controller` sends the old type: rebuild `bridge_interface` on every machine that publishes `/robot_cmd`.
 - `compute()` allocates or blocks: the tick misses its `control_dt` (1 ms on the G1).
-- `Torque control is not supported yet`: `torque_control: true` in the config. Send `controller: bridge_pd` instead.
+- `Torque control is not supported yet`: `torque_control: true` in the config. Set it `false`; on the G1, T1 and Go2 send `controller: bridge_pd`.

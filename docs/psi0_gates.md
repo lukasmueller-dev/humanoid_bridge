@@ -56,7 +56,7 @@ q_cmd    = q_prev + clamp(q_target - q_prev, -v_max·dt, +v_max·dt)         # g
 
 - `q_prev` is the last sent target (`lastCommand_`); `dt` = `control_dt` (1 ms on the G1).
 - Arming seeds `q_prev` with the measured q: at boot `lastCommand_` is all zeros, and an unseeded limiter pulls every joint toward 0.
-- Stop frames bypass both and leave `lastCommand_` at the measured pose.
+- Stop frames bypass both and write their own q into `lastCommand_`; arming seeds it again with the measured q.
 - `v_max` per joint: optional `<joint>.q_rate_limit`, else `q_rate_limit_default` (absent: 0 = off, warn). Per joint, because the gain groups put the ankles with the arms.
 
 ## Also decided

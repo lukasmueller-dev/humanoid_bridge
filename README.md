@@ -119,7 +119,7 @@ bridge, wait for it, arm.
 tools/g1-bringup.sh --dry-run                        # print the plan, run nothing
 tools/g1-bringup.sh --iface enp4s0                   # release + bridge, no arming
 tools/g1-bringup.sh --arm-from-measured --robot-is-clear
-tools/g1-bringup.sh --stop                           # every robot bridge; SIGKILL if SIGINT hangs
+tools/g1-bringup.sh --stop                           # G1, T1 and Go2 bridges; SIGKILL if SIGINT hangs
 tools/robot-bringup.sh --robot t1                    # the T1: T1_bridge, no release; custom mode on arming
 tools/robot-bringup.sh --robot go2                   # the Go2: StandDown + release, Go2_bridge; Ready stands it up
 tools/robot-bringup.sh --robot t1 --override trip.yaml  # a second params file: dq_trip, kp, kd per joint (docs/estop.md, Overrides)
@@ -154,7 +154,7 @@ exist until these waits end.
 ```bash
 source scripts/setup_unitree.sh
 EX=bridge/robot_bridge/examples/g1
-pip install -r $EX/requirements.txt      # first time
+pip install -r $EX/requirements.txt torch   # first time
 python $EX/example.py
 ```
 
@@ -204,7 +204,7 @@ ros2 topic echo /active_gains                                # bridge_interface/
 ros2 topic echo /hand_state/left                             # G1 Dex3: bridge_interface/HandState
 ```
 
-`/active_gains` shows the target's kp and kd, not the wire's. The wire reads kp 0 on T1 ankles, and kp = kd = 0 on a `bridge_pd` stream: the bridge computes that part and sends it as `tau`. A custom controller's own gains do not show.
+`/active_gains` shows the target's kp and kd, not the wire's. The wire reads kp 0 on T1 ankles (not with `parallel_ankle_law: impedance`: the cranks get their own kp), and kp = kd = 0 on a `bridge_pd` stream: the bridge computes that part and sends it as `tau`. A custom controller's own gains do not show.
 
 ### G1 Dex3 hands
 
@@ -245,7 +245,7 @@ tests that need `bridge_interface` skip. `tools/test.sh` prints what it ran.
 - **Moving a package leaves colcon's cache pointing at the old path.**
   `tools/build.sh --clean <pkg>`.
 - **`start_control` with an empty `default_position` arms to `ready_q_`**, legs
-  included. Any length other than 29 is refused, and nothing moves. So are
+  included. A length other than the joint count (G1: 29) is refused, and nothing moves. So are
   non-empty `default_kp`/`default_kd`: arming uses the config gains.
 - **G1, T1, Go2: no arming without the remote.** `estop.require_remote` refuses every
   arming service until the remote is seen (G1, Go2: its header arrives; T1: any gamepad
@@ -274,8 +274,8 @@ tests that need `bridge_interface` skip. `tools/test.sh` prints what it ran.
   unconditionally**, so both build even with T1 and X2 off.
 - **X2: never run on a robot in this fork.** Every stop damps and latches in
   `X2Bridge`; motion again needs a bridge restart, not `/estop_reset`.
-- **Hand control needs its own `/start_hand_control`.** `/start_control` does
-  not enable it, and it refuses any hand whose state topic is silent.
+- **Hand control needs `/start_hand_control` or Ready.** `/start_control` does
+  not enable it. A hand whose state topic is silent does not start.
 - **`create domain error` from a DDS client**: `unitree_sdk2py` hardcodes
   `/tmp/cdds.LOG`, owned by whoever ran first. `CYCLONEDDS_URI` cannot override
   it; the inline config wins.

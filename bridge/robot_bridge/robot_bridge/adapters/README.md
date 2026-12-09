@@ -118,7 +118,7 @@ the two orderings side by side.
 - `g1_29dof` has identity `JOINT2MOTOR`/`MOTOR2JOINT` and no `-1`, so a
   mapping bug will not show on that config. The unit tests use a non-identity
   fixture instead.
-- Hands need `start_hand_control`, not `start_control`; the two are independent.
+- Hands need `start_hand_control` or Ready; `start_control` does not start them.
 - `HandCommandSender` opens its own `rt/dex3/<side>/cmd` publisher. The adapter
   must not, and the bridge cannot see it if it does: its `count_publishers` check
   on `/dex3/<side>/cmd` queries the ROS graph, and `unitree_sdk2py` publishers are not in it.

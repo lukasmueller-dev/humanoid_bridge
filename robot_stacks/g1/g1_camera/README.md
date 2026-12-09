@@ -32,9 +32,9 @@ On the workstation it also builds with the workspace: `colcon build
 ## 2. Run the server
 
 ```bash
-camera_server                          # videohub, 640x480, preview on :5557, both on 192.168.123.164
-camera_server --source v4l2 --list     # which /dev/videoN is which
-camera_server --width 1280 --height 720
+python3 -m g1_camera.server                          # videohub, 640x480, preview on :5557, both on 192.168.123.164
+python3 -m g1_camera.server --source v4l2 --list     # which /dev/videoN is which
+python3 -m g1_camera.server --width 1280 --height 720
 ```
 
 Both sockets listen on `--bind` only: default `192.168.123.164`, the Jetson's
@@ -55,7 +55,7 @@ rgb = client.read_rgb()  # (height, width, 3) uint8, RGB
 
 ```bash
 pytest robot_stacks/g1/g1_camera/tests/    # no camera, on 127.0.0.1
-fake_camera_server                          # stand-in on the wire
+python3 -m g1_camera.fake                   # stand-in on the wire
 ```
 
 ## What breaks it
