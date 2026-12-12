@@ -8,7 +8,7 @@
 robot_bridge:
   ros__parameters:
     robot_name: "X2"
-    duration: 1.5 #Ramp time of arming, Ready and Zero. The value is the SDK JOINT_DEFAULT_DURATION.
+    duration: 1.5 #The ramp of arming, Ready and Zero lasts this many seconds. The value is the SDK JOINT_DEFAULT_DURATION.
     control_dt: 0.005 #SDK deployment command period, 200Hz
     empty_joint_index: 30 #X2 has no empty joint
     num_joint: 30
