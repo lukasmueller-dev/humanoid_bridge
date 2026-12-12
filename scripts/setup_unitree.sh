@@ -26,7 +26,7 @@ if [ -z "$ROS_DISTRO" ]; then
         source /opt/ros/humble/setup.bash
     else
         echo "ROS_DISTRO is not set and /opt/ros/humble/setup.bash does not exist." >&2
-        echo "Source your ROS 2 install first, or run tools/install-build-deps.sh." >&2
+        echo "Install ROS 2 Humble and source it first." >&2
         return 1 2>/dev/null || exit 1
     fi
 fi
