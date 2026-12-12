@@ -359,7 +359,7 @@ robot_bridge:
 
       dq_limit: 12.4
       dq_trip: 15.71
-      tau_limit: 24.0  
+      tau_limit: 15.0  
       kp: 200.0
       kd: 5.0
       if_strong_joint: false
