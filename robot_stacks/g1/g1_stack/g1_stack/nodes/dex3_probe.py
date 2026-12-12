@@ -44,7 +44,7 @@ NUM_MOTORS = robot.NUM_HAND_JOINTS_PER_HAND
 # ranges are mirrored, except `thumb_0`, which is -1.05..+1.05 on both. The left
 # index and middle close negative, the right ones positive. The left `thumb_1` is
 # -0.72..+0.92, the right -0.92..+0.72. The left `thumb_2` is 0..+1.75, the right
-# -1.75..0. This is not the order in `unitree_dex3.yml`.
+# -1.75..0. The motor order is not the order in `unitree_dex3.yml`.
 # That order is the retargeting library's, which is why upstream remaps.
 #
 # Still unconfirmed against our hardware; `read` mode is what confirms it.
