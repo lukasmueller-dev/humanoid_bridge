@@ -45,7 +45,7 @@ NUM_MOTORS = robot.NUM_HAND_JOINTS_PER_HAND
 # index and middle close negative, the right ones positive. The left `thumb_1` is
 # -0.72..+0.92, the right -0.92..+0.72. The left `thumb_2` is 0..+1.75, the right
 # -1.75..0. The motor order is not the order in `unitree_dex3.yml`.
-# That order is the retargeting library's, which is why upstream remaps.
+# That order is the retargeting library's, which is why psi0 remaps.
 #
 # Still unconfirmed against our hardware; `read` mode is what confirms it.
 # Open question "Dex3 left/right read order" in PROJECT_STATUS.md.
