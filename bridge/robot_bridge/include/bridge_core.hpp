@@ -110,7 +110,7 @@ namespace sairol_bridge
 
         // checkState_ returns the fault the latest state shows, or None, and logs at most once a second. The X2 checkStateFreshness_ logs on every call.
         estop::Cause checkState_();
-        // checkState_ calls checkStateFreshness_ without mutex_ held. A robot with its own state streams overrides it.
+        // checkState_ calls checkStateFreshness_ without mutex_ held. A robot that has its own state streams overrides checkStateFreshness_.
         virtual bool checkStateFreshness_();
         virtual void finishControl_() = 0;
 
