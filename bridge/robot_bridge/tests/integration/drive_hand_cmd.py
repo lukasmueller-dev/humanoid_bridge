@@ -1,8 +1,8 @@
 """Drives a running bridge's hand path through the GEAR hand adapter.
 
-Streams a per-motor fingerprint to both hands. Each flag adds one check.
---check-lowcmd-guard and --check-tilt-guard check that start_hand_control is refused while
-another node publishes /lowcmd or fake_g1 reports a tilt.
+Streams a per-motor fingerprint to both hands.
+--check-lowcmd-guard checks that start_hand_control is refused while another node publishes /lowcmd.
+--check-tilt-guard checks that start_hand_control is refused while fake_g1 reports a tilt.
 --send-over-limit sends an out-of-range q, which the bridge must clamp.
 --send-nan sends a NaN command, which the bridge must drop.
 --check-estop re-arms both hands and sends /estop_damp mid-stream.
