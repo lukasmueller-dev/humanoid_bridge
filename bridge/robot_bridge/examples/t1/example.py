@@ -27,7 +27,7 @@ class RobotController:
         self.vx_cmd = 0.0
         self.vy_cmd = 0.0
         self.vyaw_cmd = 0.0
-        print("Please press\n\t \"LT + START\" to start control, \n\t \"LT + A\" to start inferrence, \n\t \"BACK\" to stop control, \n\t \"LB\" for ready position, \n\t \"RB\" for zero position, \n\t \"LT + BACK\" for emergency stop.")
+        print("Please press\n\t \"LT + RT + START\" to start control, \n\t \"LT + A\" to start inferrence, \n\t \"BACK\" to stop control, \n\t \"LB\" for ready position, \n\t \"RB\" for zero position, \n\t \"LT + BACK\" to stop this client's commands (not an e-stop).")
 
     def step(self):
         self.check_state()
@@ -100,7 +100,7 @@ class RobotController:
                     self.vyaw_cmd = 0.0
                     self.node.get_logger().info("Agent started.")
                 else:
-                    self.node.get_logger().warn("Please start the control first by pressing LT + START.")
+                    self.node.get_logger().warn("Please start the control first by pressing LT + RT + START.")
 
             if self.agent_started:
                 if self.robot.joy_key.hat_u and self.robot.key_count == 1:

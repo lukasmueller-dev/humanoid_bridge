@@ -158,6 +158,7 @@ python $EX/example.py
 
 The examples read the robot's own joystick. They are reference code: no
 CMakeLists builds or installs them.
+Run the g1, h1 and t1 examples from the repo root. Their `policy_path` is relative to the working directory.
 
 ## 4. Operate
 

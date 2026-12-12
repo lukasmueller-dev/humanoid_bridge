@@ -3,7 +3,7 @@
 > One per repo. The *current* picture: goal, architecture, decisions, open
 > questions. Finished work is removed; git history is the log.
 
-_Last updated: 2026-11-25 · bridge-overlay job_
+_Last updated: 2026-12-09 · drop-roadmap_
 
 ## Goal
 
@@ -56,7 +56,7 @@ _One line each, dated, with a pointer (commit or PR)._
 - 2026-10-20: G1 arming needs the remote's header; a latch goes silent 1.2 s after `/lowstate` stops, so a restarted robot gets no old frames — `docs/estop.md`
 - 2026-10-22: upstream syncs land as merge commits, never rebase or squash, so upstream commit IDs stay and later syncs and upstream PRs stay simple — PR "Merge DFKI-SAIROL/humanoid_bridge main"
 - 2026-10-22: `BridgeCore::checkState_` calls upstream's virtual `checkStateFreshness_` for state loss; the X2 overrides it, the G1 path is unchanged — same PR
-- 2026-10-22: another `/lowcmd` sender while ARMED latches damp (`other_lowcmd`) and the bridge keeps sending damp frames, not silence: silence would hand the robot to an unknown sender and disable the remote e-stop combos; revisit after the gantry measurement (roadmap) — PR "fix(bridge): latch damp when another program sends /lowcmd (B11b)"
+- 2026-10-22: another `/lowcmd` sender while ARMED latches damp (`other_lowcmd`). The bridge keeps sending damp frames instead of silence. Silence would hand the robot to an unknown sender and disable the remote e-stop combos. Revisit after the gantry measurement — PR "fix(bridge): latch damp when another program sends /lowcmd (B11b)"
 - 2026-10-22: start_control, ready and zero services exist only after the bridge's start-up waits; e-stop, stop and reset exist at once — PR #10 (X3)
 - 2026-10-22: Ready and Zero count as arming: they run the remote and `/lowcmd` checks — PR #13 (B2)
 - 2026-10-22: safety timers run on the steady clock; message headers keep wall time — PR #16 (B5)

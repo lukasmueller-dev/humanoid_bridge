@@ -35,7 +35,7 @@ Status: implemented on `main`; unit, fake and gantry tests pass (gantry 2026-10-
 - G1 arming is also refused while any other program publishes `/lowcmd` (a restarted robot's motion service): release it first. One that starts while the bridge publishes latches `damp other_lowcmd` within about 1 s (checked once a second); the damp frames go on until reset or exit.
 - `/start_control`, `/ready_position_control`, `/zero_position_control` exist only after the startup waits (`/lowcmd` free, `/lowstate` up): DDS would store a call made during the wait and arm once the bridge spins.
 - Hands: a released hand whose state is gone for 1.2 s gets no more limp frames.
-- Arming moves the robot: `initControl_` ramps to the start pose over `duration` (2 s). It zeroes dq and tau: the last client's feedforward never rides on the arming hold, which has no timeout.
+- Arming moves the robot. `initControl_` ramps to the start pose over `duration` (2 s on the G1, H1, H1_2 and T1; 3 s on the Go2; 1.5 s on the X2). It zeroes dq and tau, so the last client's feedforward is never added to the arming hold, which has no timeout.
 - One entry point `enterStop_(cause)` for every trigger, any thread. It sets the state atomically, snapshots measured q under `mutex_`, then calls `finishControl_`.
 - Mode changes while stopped: an operator e-stop sets the mode it names (hold after damp re-stiffens at the current pose). A fault only turns `hold` into `damp`.
 - Faults and combos fire at onset only (author, 2026-10-19): an operator hold during a lasting fault stays. Combo hold → damp (R2 added) fires; damp → hold (R2 released first) does not.
@@ -74,8 +74,9 @@ Built by `publishStopCommand_()` from `estop::stopFrame`, not `trackingFrame_`: 
 | `kp` | 0 | joint `kp` from config |
 | `kd` | joint `damp_kd` (optional, finite, >= 0), else `estop.damp_kd` | joint `kd` from config |
 | parallel joints (T1 ankles; none on the G1) | same as above | same tau conversion as `trackingFrame_` |
-| rate | `control_dt` (0.001 s) | `control_dt` |
+| rate | `control_dt` (0.001 s on the G1, 0.002 s on the T1 and Go2) | `control_dt` |
 
+- Only the G1, T1 and Go2 build these frames. H1 and H1_2 send no stop frame. The X2 damps from its own `dampingTimer_` with `damping_kd`, every `control_dt` (0.005 s).
 - `damp` is not fully limp: no position spring, but each joint resists speed, so arms sink slowly. `kd=0` would let them drop.
 - `damp_kd` default 8.0: Unitree's `create_damping_cmd` (unitree_rl_gym `deploy_real/common/command_helper.py`) sends `kp=0, kd=8` to every motor.
 - `hold` keeps the torque window `|q − q_meas| ≤ tau_limit/kp`. Parameter load rejects `kp ≤ 0`.
