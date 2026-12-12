@@ -74,7 +74,7 @@ Built by `publishStopCommand_()` from `estop::stopFrame`, not `trackingFrame_`: 
 | `kp` | 0 | joint `kp` from config |
 | `kd` | joint `damp_kd` (optional, finite, >= 0), else `estop.damp_kd` | joint `kd` from config |
 | parallel joints (T1 ankles; none on the G1) | same as above | same tau conversion as `trackingFrame_` |
-| rate | `control_dt` (0.001 s) | `control_dt` |
+| rate | `control_dt` (0.001 s on the G1, 0.002 s on the T1 and Go2) | `control_dt` |
 
 - `damp` is not fully limp: no position spring, but each joint resists speed, so arms sink slowly. `kd=0` would let them drop.
 - `damp_kd` default 8.0: Unitree's `create_damping_cmd` (unitree_rl_gym `deploy_real/common/command_helper.py`) sends `kp=0, kd=8` to every motor.
