@@ -1,0 +1,19 @@
+# tools/robot-bringup.sh --robot t1 --overlay bridge/robot_bridge/params/T1_overlay_impedance.yaml
+# This file overlays T1_config.yaml. It holds the keys that differ from T1_config.yaml and the impedance keys that T1_config.yaml lacks. The joint limits and gains stay in T1_config.yaml.
+
+robot_bridge:
+  ros__parameters:
+    parallel_ankle_mapping: true
+    # Law the bridge sends to the cranks when parallel_ankle_mapping is true: "torque" (the torque law of T1_config.yaml, at
+    # the control rate; also the fallback) or "impedance" (Lutz et al. impedance transfer, keys below).
+    parallel_ankle_law: impedance
+    # Impedance law (t1_parallel_ankle.hpp impedanceLaw, port of loco-mujoco-t1 parallel_act impedance_transfer.py): the crank motors
+    # get q_m*, kp = diag(Kp_m), kd = diag(Kd_m) and the off-diagonal terms as torque. The bridge refreshes Kp_m, Kd_m and q_m*
+    # at parallel_ankle_update_hz and the motor driver holds them in between.
+    # The bridge sends the torque law instead when a kp is not positive, a kd is negative or a crank motor torque is above
+    # parallel_ankle_crank_tau_limit (T1_config.yaml). parallel_ankle_fallback_eig below sets one more fallback condition.
+    parallel_ankle_update_hz: 100.0
+    parallel_ankle_paper_terms: false        # true: A and C as printed in the paper (eq. 29, 30). false: A and C from the Jacobian derivatives (t1_parallel_ankle.hpp)
+    parallel_ankle_fallback_eig: 0.001       # [Nm/rad] The bridge sends the torque law when the minimum eigenvalue of the symmetric part of Kp_m is at or below this value.
+    parallel_ankle_kp_max: 0.0               # [Nm/rad] > 0: cap on the diagonal kp sent to the driver (0 = no cap)
+    parallel_ankle_kd_max: 0.0               # [Nm s/rad] > 0: cap on the diagonal kd sent to the driver (0 = no cap)
