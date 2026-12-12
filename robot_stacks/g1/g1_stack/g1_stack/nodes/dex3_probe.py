@@ -40,7 +40,7 @@ NUM_MOTORS = robot.NUM_HAND_JOINTS_PER_HAND
 # Motor index -> joint name and limits. Order is the DDS message order, from
 # psi0 `real/teleop/robot_control/hand_retargeting.py:40-46`, which cites
 # Unitree's "Sort by message structure". Limits from the URDFs in
-# `psi0/real/assets/unitree_hand/`. Both hands share the index order. The
+# `psi0/real/assets/unitree_hand/`. Both hands share the motor order. The
 # ranges are mirrored. The left index and middle close negative, the right ones
 # positive; `thumb_2` is the reverse. This is not the order in `unitree_dex3.yml`.
 # That order is the retargeting library's, which is why upstream remaps.
