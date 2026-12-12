@@ -3,7 +3,7 @@
 > One per repo. The *current* picture: goal, architecture, decisions, open
 > questions. Finished work is removed; git history is the log.
 
-_Last updated: 2026-11-25 · bridge-overlay job_
+_Last updated: 2026-12-09 · drop-roadmap_
 
 ## Goal
 
