@@ -108,9 +108,9 @@ namespace sairol_bridge
                             float_t kd_min, float_t kd_max,
                             size_t index, bool &clipped);
 
-        // Which fault the latest state shows, or None. Logs at most once a second; the X2 freshness check logs on every call.
+        // Which fault the latest state shows, or None. Logs at most once a second. The X2 state freshness check logs on every call.
         estop::Cause checkState_();
-        // State loss check, called by checkState_ without mutex_; a robot with its own state streams overrides it.
+        // State freshness check, called by checkState_ without mutex_; a robot with its own state streams overrides it.
         virtual bool checkStateFreshness_();
         virtual void finishControl_() = 0;
 
