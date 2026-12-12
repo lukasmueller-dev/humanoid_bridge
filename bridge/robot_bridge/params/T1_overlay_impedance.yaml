@@ -8,11 +8,12 @@ robot_bridge:
     # the control rate; also the fallback) or "impedance" (Lutz et al. impedance transfer, keys below).
     parallel_ankle_law: impedance
     # Impedance law (t1_parallel_ankle.hpp impedanceLaw, port of loco-mujoco-t1 parallel_act impedance_transfer.py): the crank motors
-    # get q_m*, kp = diag(Kp_m), kd = diag(Kd_m) and the off-diagonal terms as torque. Kp_m, Kd_m, q_m* are refreshed at
-    # parallel_ankle_update_hz (100 Hz as in the sim runs) and the motor driver holds them in between. Where min eig(Kp_m) is
-    # at or below the threshold, a gain is not positive or a torque is above the limit, the torque law is sent instead.
+    # get q_m*, kp = diag(Kp_m), kd = diag(Kd_m) and the off-diagonal terms as torque. The bridge refreshes Kp_m, Kd_m and q_m*
+    # at parallel_ankle_update_hz and the motor driver holds them in between.
+    # The bridge sends the torque law instead when a kp is not positive, a kd is negative or a crank motor torque is above
+    # parallel_ankle_crank_tau_limit (T1_config.yaml). parallel_ankle_fallback_eig below sets one more fallback condition.
     parallel_ankle_update_hz: 100.0
-    parallel_ankle_paper_terms: false        # true: the A and C terms as printed in the paper (eq. 29, 30), not the verified ones
-    parallel_ankle_fallback_eig: 0.001       # [Nm/rad] min eig of the symmetric part of Kp_m at or below this: torque law
+    parallel_ankle_paper_terms: false        # true: A and C as printed in the paper (eq. 29, 30). false: A and C from the Jacobian derivatives (t1_parallel_ankle.hpp)
+    parallel_ankle_fallback_eig: 0.001       # [Nm/rad] The bridge sends the torque law when the minimum eigenvalue of the symmetric part of Kp_m is at or below this value.
     parallel_ankle_kp_max: 0.0               # [Nm/rad] > 0: cap on the diagonal kp sent to the driver (0 = no cap)
     parallel_ankle_kd_max: 0.0               # [Nm s/rad] > 0: cap on the diagonal kd sent to the driver (0 = no cap)
