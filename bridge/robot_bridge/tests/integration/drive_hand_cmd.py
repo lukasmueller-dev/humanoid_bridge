@@ -1,12 +1,12 @@
 """Drives a running bridge's hand path through the GEAR hand adapter.
 
-Streams a per-motor fingerprint to both hands.
---check-lowcmd-guard checks that start_hand_control is refused while another node publishes /lowcmd.
---check-tilt-guard checks that start_hand_control is refused while fake_g1 reports a tilt.
---send-over-limit sends an out-of-range q, which the bridge must clamp.
---send-nan sends a NaN command, which the bridge must drop.
---check-estop re-arms both hands and sends /estop_damp mid-stream.
---probe-lowcmd publishes /lowcmd frames, which fake_g1 must record.
+The driver streams a per-motor fingerprint to both hands.
+With --check-lowcmd-guard, the driver checks that start_hand_control is refused while another node publishes /lowcmd.
+With --check-tilt-guard, the driver checks that start_hand_control is refused while fake_g1 reports a tilt.
+With --send-over-limit, the driver sends an out-of-range q, which the bridge must clamp.
+With --send-nan, the driver sends a NaN command, which the bridge must drop.
+With --check-estop, the driver re-arms both hands and sends /estop_damp mid-stream.
+With --probe-lowcmd, the driver publishes /lowcmd frames, which fake_g1 must record.
 """
 
 import argparse
