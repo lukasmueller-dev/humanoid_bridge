@@ -1,7 +1,8 @@
 """Drives a running bridge's hand path through the GEAR hand adapter.
 
-Streams a per-motor fingerprint to both hands. It can then send an out-of-range
-command, which the bridge must clamp, and a NaN command, which the bridge must drop.
+Streams a per-motor fingerprint to both hands. Flags add checks: the /lowcmd and tilt
+guards of start_hand_control, an out-of-range command (the bridge must clamp it), a NaN
+command (the bridge must drop it), /estop_damp mid-stream, and a /lowcmd probe.
 """
 
 import argparse
