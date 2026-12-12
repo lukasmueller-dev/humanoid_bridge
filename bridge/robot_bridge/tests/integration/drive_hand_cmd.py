@@ -1,7 +1,7 @@
 """Drives a running bridge's hand path through the GEAR hand adapter.
 
-Streams a per-motor fingerprint to both hands, then optionally an out-of-range
-command (the bridge must clamp it) and a NaN command (the bridge must drop it).
+Streams a per-motor fingerprint to both hands. It can then send an out-of-range
+command, which the bridge must clamp, and a NaN command, which the bridge must drop.
 """
 
 import argparse
