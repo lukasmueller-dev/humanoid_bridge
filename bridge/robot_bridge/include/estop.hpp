@@ -24,7 +24,7 @@ namespace sairol_bridge::estop
         Stop,                       // /stop_control, the only cause that does not latch
         Imu, StateLoss, StateInvalid, CmdTimeout,  // faults
         OtherLowcmd,                // fault, damp fixed: another /lowcmd publisher while sending
-        RobotRestart                // fault, damp fixed: /lowstate back after a gap with a lower tick
+        RobotRestart                // fault, damp fixed: /lowstate back after a gap with a tick not higher than before
     };
 
     // Same bits as WirelessKey_H1_G1, plus F1/F2.
