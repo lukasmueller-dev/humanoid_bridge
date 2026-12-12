@@ -73,7 +73,7 @@ tools/test.sh --hands --stale-after 3.9 --hot-after 3.2
 over temperature. The flags are `run_fake_hand_test.sh --stale-after <s>` and
 `--hot-after <s>`. By default `tools/test.sh` sets both flags to 3.5 s. Either run must
 release the left hand alone. The clock starts at the first
-`/dex3/left/cmd`, which is `start_hand_control`, so `<s>` must land between 3.0 and
+`/dex3/left/cmd`, which is `start_hand_control`, so `<s>` must be between 3.0 s and
 4.0 s: earlier and the left hand never tracks, later and the driver has already stopped.
 
 `fake_g1.py` runs too, because the bridge blocks in its constructor until
