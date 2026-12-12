@@ -76,6 +76,7 @@ Built by `publishStopCommand_()` from `estop::stopFrame`, not `trackingFrame_`: 
 | parallel joints (T1 ankles; none on the G1) | same as above | same tau conversion as `trackingFrame_` |
 | rate | `control_dt` (0.001 s on the G1, 0.002 s on the T1 and Go2) | `control_dt` |
 
+- Only the G1, T1 and Go2 build these frames. H1 and H1_2 send no stop frame. The X2 damps from its own `dampingTimer_` with `damping_kd`, every `control_dt` (0.005 s).
 - `damp` is not fully limp: no position spring, but each joint resists speed, so arms sink slowly. `kd=0` would let them drop.
 - `damp_kd` default 8.0: Unitree's `create_damping_cmd` (unitree_rl_gym `deploy_real/common/command_helper.py`) sends `kp=0, kd=8` to every motor.
 - `hold` keeps the torque window `|q − q_meas| ≤ tau_limit/kp`. Parameter load rejects `kp ≤ 0`.
