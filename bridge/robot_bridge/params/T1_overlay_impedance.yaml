@@ -1,5 +1,5 @@
 # tools/robot-bringup.sh --robot t1 --overlay bridge/robot_bridge/params/T1_overlay_impedance.yaml
-# Overlay on T1_config.yaml: only the keys that differ. The joint limits and gains stay there.
+# This file overlays T1_config.yaml and holds only the keys that differ. The joint limits and gains stay in T1_config.yaml.
 
 robot_bridge:
   ros__parameters:
