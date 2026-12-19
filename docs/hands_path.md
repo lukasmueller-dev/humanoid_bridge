@@ -46,7 +46,9 @@ so `adapters/gear_hands.py` is a pass-through and remapping there would be the
 bug. Callers holding a goal-order pose use
 `g1_stack.gear.goal.hand_from_pose(pose, side)`, which resolves by joint name.
 
-Ranges are mirrored per side: the left hand closes negative, the right positive.
+Ranges are mirrored per side. The left index and middle joints run negative, the right ones positive.
+The left `thumb_2` runs 0 to +1.75, the right −1.75 to 0. `thumb_1` is −0.72 to +0.92 on the left, −0.92 to +0.72 on the right.
+`thumb_0` is −1.05 to +1.05 on both.
 Per-joint config blocks carry that; one shared table cannot.
 
 ## Config — `G1_config.yaml`
