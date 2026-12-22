@@ -66,9 +66,9 @@ Options:
   --workspace <ws>       colcon workspace that builds this clone (default $BRIDGE_WS or ~/bridge_ws_estop)
   --params <path>        bridge params file (default bridge/robot_bridge/params/<G1|T1|Go2>_config.yaml)
   --overlay <file>       params file after --params, before --override, any key under
-                         robot_bridge.ros__parameters (robot_web_commander refuses the safety
-                         keys); a missing or empty file or another top-level key refuses the
-                         start (exit 2)
+                         robot_bridge.ros__parameters. This script does not check the safety
+                         keys; robot_web_commander refuses them. A missing or empty file or
+                         another top-level key refuses the start (exit 2)
   --override <file>      last params file, only robot_bridge.ros__parameters.override
                          (dq_trip, kp, kd per joint, each capped; docs/estop.md, Overrides);
                          a missing file or any other key refuses the start (exit 2)
