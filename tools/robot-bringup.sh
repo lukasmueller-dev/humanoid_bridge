@@ -10,8 +10,8 @@
 # this script with --robot g1.
 #
 # ARMING MOVES THE ROBOT. start_control ramps every joint (G1 29, T1 23, Go2 12), legs
-# included, to the pose you pass, over `duration` (G1, T1: 2 s; Go2: 3 s). It is off unless you
-# ask for it twice: an --arm-* flag and --robot-is-clear.
+# included, to the pose you pass, over `duration` (DURATION in the `case "$ROBOT"` below).
+# It is off unless you ask for it twice: an --arm-* flag and --robot-is-clear.
 #
 # The bridge refuses a default_position of another length (empty = ready_q_);
 # this script checks the length first anyway. Arming also needs the remote on.
@@ -129,13 +129,14 @@ while [ $# -gt 0 ]; do
     shift
 done
 
+# DURATION: `duration` of the default <robot>_config.yaml. shortcut: wrong for a --params with another.
 case "$ROBOT" in
     g1) BIN=G1_bridge; NUM_JOINT=29; READY="G1 type:"; SETUP=setup_unitree.sh
-        ESTOP_HINT="R1+R2 damp, L1+R1 hold" ;;
+        ESTOP_HINT="R1+R2 damp, L1+R1 hold"; DURATION="2 s" ;;
     t1) BIN=T1_bridge; NUM_JOINT=23; READY="T1 type:"; SETUP=setup_booster.sh; DO_RELEASE=0
-        ESTOP_HINT="RB+RT damp, LB+RB hold (the gamepad)" ;;
+        ESTOP_HINT="RB+RT damp, LB+RB hold (the gamepad)"; DURATION="2 s" ;;
     go2) BIN=Go2_bridge; NUM_JOINT=12; READY="Go2 type:"; SETUP=setup_unitree.sh
-        RELEASE_ARGS=(--stand-down); ESTOP_HINT="R1+R2 damp, L1+R1 hold" ;;
+        RELEASE_ARGS=(--stand-down); ESTOP_HINT="R1+R2 damp, L1+R1 hold"; DURATION="3 s" ;;
     *) echo "--robot must be g1, t1 or go2, not '$ROBOT'" >&2; exit 2 ;;
 esac
 CONFIG_NAME="${ROBOT^^}"; [ "$ROBOT" = go2 ] && CONFIG_NAME=Go2
@@ -219,7 +220,7 @@ if [ "$PARALLEL_ANKLE" = 1 ] && [ "$ROBOT" != t1 ]; then
 fi
 if [ -n "$ARM_MODE" ] && [ "$ROBOT_IS_CLEAR" != 1 ]; then
     echo "refusing to arm without --robot-is-clear." >&2
-    echo "start_control ramps all $NUM_JOINT joints, legs included, over \`duration\` (G1, T1: 2 s; Go2: 3 s)." >&2
+    echo "start_control ramps all $NUM_JOINT joints, legs included, over \`duration\` ($DURATION)." >&2
     echo "Gantry, e-stop and the safety gate first, then add --robot-is-clear." >&2
     exit 2
 fi
@@ -431,7 +432,7 @@ if [ "$ARM_MODE" = "measured" ]; then
     fi
 fi
 
-say "ARMING: this moves the robot over its duration ramp (G1, T1: 2 s; Go2: 3 s)"
+say "ARMING: this moves the robot over its duration ramp ($DURATION)"
 ARM_REQUEST="{default_position: [$(echo "$ARM_VALUES" | tr ' ' ',')]}"
 if [ "$DRY_RUN" = 1 ]; then
     # Printed plainly, not %q-escaped: this one is meant to be copy-pasted.
