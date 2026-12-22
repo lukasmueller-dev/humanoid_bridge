@@ -18,24 +18,9 @@
 #
 # Refuses while a robot_sim node is visible on the robot NIC (simulated /lowstate).
 #
-# --sim: against robot_sim on loopback DDS (robot_stacks/sim/robot_sim/README.md); still
-# releases, from robot_sim's fake motion switcher.
-#
 # Safe to re-run: with one robot bridge (G1, T1 or Go2) already up it only arms; with two or more
 # it refuses (each writes its robot's commands). Only bridges in this network namespace
 # count: a test's bridge in its own namespace cannot reach the robot.
-#
-# --foreground (for a supervisor such as robot_web_commander): same checks and
-# release, then execs the bridge in this process; never arms.
-#
-# --overlay <file>: a --params-file after --params, before --override, any key under
-# robot_bridge.ros__parameters (robot_web_commander refuses the safety keys). Any other top-level key
-# refuses the start (exit 2), before ROS is touched.
-#
-# --override <file>: a last --params-file after the others, for override.<joint>.<key> only
-# (docs/estop.md, Overrides). Any other key refuses the start (exit 2), before ROS is touched.
-#
-# --parallel-ankle (T1): -p parallel_ankle_mapping:=true after the params files; the bridge maps the ankles.
 #
 # A start passes the bridge sources.build_commit|build_time (install/bridge-build.stamp, written by
 # tools/build.sh; "unknown" plus a warning without it, or when a plain colcon build is newer),
@@ -81,8 +66,9 @@ Options:
   --workspace <ws>       colcon workspace that builds this clone (default $BRIDGE_WS or ~/bridge_ws_estop)
   --params <path>        bridge params file (default bridge/robot_bridge/params/<G1|T1|Go2>_config.yaml)
   --overlay <file>       params file after --params, before --override, any key under
-                         robot_bridge.ros__parameters; a missing or empty file or another
-                         top-level key refuses the start (exit 2)
+                         robot_bridge.ros__parameters (robot_web_commander refuses the safety
+                         keys); a missing or empty file or another top-level key refuses the
+                         start (exit 2)
   --override <file>      last params file, only robot_bridge.ros__parameters.override
                          (dq_trip, kp, kd per joint, each capped; docs/estop.md, Overrides);
                          a missing file or any other key refuses the start (exit 2)
@@ -96,11 +82,12 @@ Options:
   --arm-from "<N nums>"  arm to an explicit pose (G1 29, T1 23, Go2 12), length-checked here
   --robot-is-clear       required for any --arm-*. Gantry, e-stop, safety gate first
   --stop                 stop every robot bridge (SIGINT, then SIGKILL), start nothing
-  --foreground           release, then exec the bridge in this process (log on stdout);
-                         refuses any --arm-* and a running bridge. Stop: SIGINT
-                         to the process group
-  --sim                  robot_sim instead of the robot: DDS on loopback only (--iface lo),
-                         no robot_sim refusal; the G1 and Go2 still release /lowcmd
+  --foreground           for a supervisor such as robot_web_commander: release, then exec
+                         the bridge in this process (log on stdout); refuses any --arm-* and
+                         a running bridge. Stop: SIGINT to the process group
+  --sim                  robot_sim instead of the robot (robot_stacks/sim/robot_sim/README.md):
+                         DDS on loopback only (--iface lo), no robot_sim refusal; the G1 and
+                         Go2 still release /lowcmd
   --wait <s>             seconds to wait for the bridge (default 20)
   --dry-run              print the commands that start, release or arm; read-only checks still run
   -h, --help             this text
