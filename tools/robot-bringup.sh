@@ -10,32 +10,17 @@
 # this script with --robot g1.
 #
 # ARMING MOVES THE ROBOT. start_control ramps every joint (G1 29, T1 23, Go2 12), legs
-# included, to the pose you pass, over `duration` (G1, T1: 2 s; Go2: 3 s). It is off unless you
-# ask for it twice: an --arm-* flag and --robot-is-clear.
+# included, to the pose you pass, over `duration` (DURATION in the `case "$ROBOT"` below).
+# It is off unless you ask for it twice: an --arm-* flag and --robot-is-clear.
 #
 # The bridge refuses a default_position of another length (empty = ready_q_);
 # this script checks the length first anyway. Arming also needs the remote on.
 #
 # Refuses while a robot_sim node is visible on the robot NIC (simulated /lowstate).
 #
-# --sim: against robot_sim on loopback DDS (robot_stacks/sim/robot_sim/README.md); still
-# releases, from robot_sim's fake motion switcher.
-#
 # Safe to re-run: with one robot bridge (G1, T1 or Go2) already up it only arms; with two or more
 # it refuses (each writes its robot's commands). Only bridges in this network namespace
 # count: a test's bridge in its own namespace cannot reach the robot.
-#
-# --foreground (for a supervisor such as robot_web_commander): same checks and
-# release, then execs the bridge in this process; never arms.
-#
-# --overlay <file>: a --params-file after --params, before --override, any key under
-# robot_bridge.ros__parameters (robot_web_commander refuses the safety keys). Any other top-level key
-# refuses the start (exit 2), before ROS is touched.
-#
-# --override <file>: a last --params-file after the others, for override.<joint>.<key> only
-# (docs/estop.md, Overrides). Any other key refuses the start (exit 2), before ROS is touched.
-#
-# --parallel-ankle (T1): -p parallel_ankle_mapping:=true after the params files; the bridge maps the ankles.
 #
 # A start passes the bridge sources.build_commit|build_time (install/bridge-build.stamp, written by
 # tools/build.sh; "unknown" plus a warning without it, or when a plain colcon build is newer),
@@ -81,11 +66,14 @@ Options:
   --workspace <ws>       colcon workspace that builds this clone (default $BRIDGE_WS or ~/bridge_ws_estop)
   --params <path>        bridge params file (default bridge/robot_bridge/params/<G1|T1|Go2>_config.yaml)
   --overlay <file>       params file after --params, before --override, any key under
-                         robot_bridge.ros__parameters; a missing or empty file or another
-                         top-level key refuses the start (exit 2)
+                         robot_bridge.ros__parameters. This script does not check the safety
+                         keys; robot_web_commander refuses them. The script refuses the start
+                         (exit 2), before it sources ROS, when the file is missing or empty or
+                         has another top-level key
   --override <file>      last params file, only robot_bridge.ros__parameters.override
                          (dq_trip, kp, kd per joint, each capped; docs/estop.md, Overrides);
-                         a missing file or any other key refuses the start (exit 2)
+                         the script refuses the start (exit 2), before it sources ROS, when
+                         the file is missing or has any other key
   --parallel-ankle       T1: the bridge maps the ankles to the crank motors (-p parallel_ankle_mapping:=true
                          after the params files); check the cranks first: scripts/real/t1_check_parallel_ankle_mapping.py
                          The law is parallel_ankle_law in the params: torque (T1_config.yaml) or impedance
@@ -96,11 +84,13 @@ Options:
   --arm-from "<N nums>"  arm to an explicit pose (G1 29, T1 23, Go2 12), length-checked here
   --robot-is-clear       required for any --arm-*. Gantry, e-stop, safety gate first
   --stop                 stop every robot bridge (SIGINT, then SIGKILL), start nothing
-  --foreground           release, then exec the bridge in this process (log on stdout);
-                         refuses any --arm-* and a running bridge. Stop: SIGINT
-                         to the process group
-  --sim                  robot_sim instead of the robot: DDS on loopback only (--iface lo),
-                         no robot_sim refusal; the G1 and Go2 still release /lowcmd
+  --foreground           use it from a supervisor such as robot_web_commander. The script runs
+                         the same checks and release as a plain start, then execs the bridge in
+                         this process (log on stdout). It refuses any --arm-* and a running
+                         bridge. Stop: SIGINT to the process group
+  --sim                  robot_sim instead of the robot (robot_stacks/sim/robot_sim/README.md):
+                         DDS on loopback only (--iface lo), no robot_sim refusal; the G1 and
+                         Go2 still release /lowcmd, from robot_sim's fake motion switcher
   --wait <s>             seconds to wait for the bridge (default 20)
   --dry-run              print the commands that start, release or arm; read-only checks still run
   -h, --help             this text
@@ -142,13 +132,15 @@ while [ $# -gt 0 ]; do
     shift
 done
 
+# DURATION: `duration` of the default <robot>_config.yaml.
+# shortcut: the printed time is wrong when --params sets another `duration`; read it from the params file then.
 case "$ROBOT" in
     g1) BIN=G1_bridge; NUM_JOINT=29; READY="G1 type:"; SETUP=setup_unitree.sh
-        ESTOP_HINT="R1+R2 damp, L1+R1 hold" ;;
+        ESTOP_HINT="R1+R2 damp, L1+R1 hold"; DURATION="2 s" ;;
     t1) BIN=T1_bridge; NUM_JOINT=23; READY="T1 type:"; SETUP=setup_booster.sh; DO_RELEASE=0
-        ESTOP_HINT="RB+RT damp, LB+RB hold (the gamepad)" ;;
+        ESTOP_HINT="RB+RT damp, LB+RB hold (the gamepad)"; DURATION="2 s" ;;
     go2) BIN=Go2_bridge; NUM_JOINT=12; READY="Go2 type:"; SETUP=setup_unitree.sh
-        RELEASE_ARGS=(--stand-down); ESTOP_HINT="R1+R2 damp, L1+R1 hold" ;;
+        RELEASE_ARGS=(--stand-down); ESTOP_HINT="R1+R2 damp, L1+R1 hold"; DURATION="3 s" ;;
     *) echo "--robot must be g1, t1 or go2, not '$ROBOT'" >&2; exit 2 ;;
 esac
 CONFIG_NAME="${ROBOT^^}"; [ "$ROBOT" = go2 ] && CONFIG_NAME=Go2
@@ -232,7 +224,7 @@ if [ "$PARALLEL_ANKLE" = 1 ] && [ "$ROBOT" != t1 ]; then
 fi
 if [ -n "$ARM_MODE" ] && [ "$ROBOT_IS_CLEAR" != 1 ]; then
     echo "refusing to arm without --robot-is-clear." >&2
-    echo "start_control ramps all $NUM_JOINT joints, legs included, over \`duration\` (G1, T1: 2 s; Go2: 3 s)." >&2
+    echo "start_control ramps all $NUM_JOINT joints, legs included, over \`duration\` ($DURATION)." >&2
     echo "Gantry, e-stop and the safety gate first, then add --robot-is-clear." >&2
     exit 2
 fi
@@ -444,7 +436,7 @@ if [ "$ARM_MODE" = "measured" ]; then
     fi
 fi
 
-say "ARMING: this moves the robot over its duration ramp (G1, T1: 2 s; Go2: 3 s)"
+say "ARMING: this moves the robot over its duration ramp ($DURATION)"
 ARM_REQUEST="{default_position: [$(echo "$ARM_VALUES" | tr ' ' ',')]}"
 if [ "$DRY_RUN" = 1 ]; then
     # Printed plainly, not %q-escaped: this one is meant to be copy-pasted.
