@@ -68,10 +68,11 @@ Options:
   --overlay <file>       params file after --params, before --override, any key under
                          robot_bridge.ros__parameters. This script does not check the safety
                          keys; robot_web_commander refuses them. A missing or empty file or
-                         another top-level key refuses the start (exit 2)
+                         another top-level key refuses the start (exit 2) before ROS is touched
   --override <file>      last params file, only robot_bridge.ros__parameters.override
                          (dq_trip, kp, kd per joint, each capped; docs/estop.md, Overrides);
-                         a missing file or any other key refuses the start (exit 2)
+                         a missing file or any other key refuses the start (exit 2) before
+                         ROS is touched
   --parallel-ankle       T1: the bridge maps the ankles to the crank motors (-p parallel_ankle_mapping:=true
                          after the params files); check the cranks first: scripts/real/t1_check_parallel_ankle_mapping.py
                          The law is parallel_ankle_law in the params: torque (T1_config.yaml) or impedance
@@ -82,12 +83,13 @@ Options:
   --arm-from "<N nums>"  arm to an explicit pose (G1 29, T1 23, Go2 12), length-checked here
   --robot-is-clear       required for any --arm-*. Gantry, e-stop, safety gate first
   --stop                 stop every robot bridge (SIGINT, then SIGKILL), start nothing
-  --foreground           use it from a supervisor such as robot_web_commander. Releases, then
-                         execs the bridge in this process (log on stdout); refuses any --arm-*
-                         and a running bridge. Stop: SIGINT to the process group
+  --foreground           use it from a supervisor such as robot_web_commander. Same checks and
+                         release as a plain start, then execs the bridge in this process (log on
+                         stdout); refuses any --arm-* and a running bridge. Stop: SIGINT to
+                         the process group
   --sim                  robot_sim instead of the robot (robot_stacks/sim/robot_sim/README.md):
                          DDS on loopback only (--iface lo), no robot_sim refusal; the G1 and
-                         Go2 still release /lowcmd
+                         Go2 still release /lowcmd, from robot_sim's fake motion switcher
   --wait <s>             seconds to wait for the bridge (default 20)
   --dry-run              print the commands that start, release or arm; read-only checks still run
   -h, --help             this text
