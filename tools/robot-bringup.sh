@@ -67,12 +67,13 @@ Options:
   --params <path>        bridge params file (default bridge/robot_bridge/params/<G1|T1|Go2>_config.yaml)
   --overlay <file>       params file after --params, before --override, any key under
                          robot_bridge.ros__parameters. This script does not check the safety
-                         keys; robot_web_commander refuses them. A missing or empty file or
-                         another top-level key refuses the start (exit 2) before ROS is touched
+                         keys; robot_web_commander refuses them. The script refuses the start
+                         (exit 2), before it sources ROS, when the file is missing or empty or
+                         has another top-level key
   --override <file>      last params file, only robot_bridge.ros__parameters.override
                          (dq_trip, kp, kd per joint, each capped; docs/estop.md, Overrides);
-                         a missing file or any other key refuses the start (exit 2) before
-                         ROS is touched
+                         the script refuses the start (exit 2), before it sources ROS, when
+                         the file is missing or has any other key
   --parallel-ankle       T1: the bridge maps the ankles to the crank motors (-p parallel_ankle_mapping:=true
                          after the params files); check the cranks first: scripts/real/t1_check_parallel_ankle_mapping.py
                          The law is parallel_ankle_law in the params: torque (T1_config.yaml) or impedance
