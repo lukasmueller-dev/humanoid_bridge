@@ -82,9 +82,9 @@ Options:
   --arm-from "<N nums>"  arm to an explicit pose (G1 29, T1 23, Go2 12), length-checked here
   --robot-is-clear       required for any --arm-*. Gantry, e-stop, safety gate first
   --stop                 stop every robot bridge (SIGINT, then SIGKILL), start nothing
-  --foreground           for a supervisor such as robot_web_commander: release, then exec
-                         the bridge in this process (log on stdout); refuses any --arm-* and
-                         a running bridge. Stop: SIGINT to the process group
+  --foreground           use it from a supervisor such as robot_web_commander. Releases, then
+                         execs the bridge in this process (log on stdout); refuses any --arm-*
+                         and a running bridge. Stop: SIGINT to the process group
   --sim                  robot_sim instead of the robot (robot_stacks/sim/robot_sim/README.md):
                          DDS on loopback only (--iface lo), no robot_sim refusal; the G1 and
                          Go2 still release /lowcmd
