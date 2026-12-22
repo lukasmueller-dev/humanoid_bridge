@@ -129,7 +129,8 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-# DURATION: `duration` of the default <robot>_config.yaml. shortcut: wrong for a --params with another.
+# DURATION: `duration` of the default <robot>_config.yaml.
+# shortcut: the printed time is wrong when --params sets another `duration`; read it from the params file then.
 case "$ROBOT" in
     g1) BIN=G1_bridge; NUM_JOINT=29; READY="G1 type:"; SETUP=setup_unitree.sh
         ESTOP_HINT="R1+R2 damp, L1+R1 hold"; DURATION="2 s" ;;
